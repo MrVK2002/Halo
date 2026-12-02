@@ -1,7 +1,7 @@
 /**
  * 摄影作品数据
  * - 原图位于 public/images/portfolio，页面使用 public/images/portfolio-optimized 下的 WebP
- * - 6 个独立作品集（无子分类概念），合计 59 张，每张仅归属一个作品集
+ * - 6 个独立作品集（无子分类概念），合计 60 张，每张仅归属一个作品集
  * - 每张带完整 EXIF 元数据（Lightbox 内展示）
  */
 import placeholders from './photo-placeholders.json'
@@ -258,7 +258,7 @@ const PHOTOS = [
     exif: { camera: 'Ricoh GR IIIx', aperture: 'F/4.0', shutter: '1/320s', iso: 'ISO 200', date: '2025.06.08' }
   },
   {
-    id: 'p49',
+    id: 'p60',
     category: 'narrative',
     title: '动势疾跑',
     width: 1200, height: 800,
