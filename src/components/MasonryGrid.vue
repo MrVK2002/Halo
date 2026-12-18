@@ -31,11 +31,7 @@ breakpoints: {
   /** 交错延迟 */
   stagger: { type: Number, default: 0.05 },
   /** 入场方向 */
-  animateFrom: { type: String, default: 'bottom' },
-  /** 悬停缩放 */
-  hoverScale: { type: Number, default: 0.95 },
-  /** 触屏设备缩放（更小，更不会触发抖动） */
-  touchHoverScale: { type: Number, default: 0.97 }
+  animateFrom: { type: String, default: 'bottom' }
 })
 
 const emit = defineEmits(['card-click', 'relayout', 'load-more'])
@@ -66,11 +62,7 @@ const isTouch =
 /* 当前生效的列间距：触屏更小 */
 const effectiveGap = computed(() => (isTouch ? props.touchGap : props.gap))
 
-/* 当前生效的 hover 缩放：触屏使用更小档位 */
-const effectiveHoverScale = computed(() => (isTouch ? props.touchHoverScale : props.hoverScale))
-
-// 3D tilt 效果
-const tiltData = ref({})
+/** 当前悬停卡片的 id：用于把对应网格项抬到兄弟卡片之上 */
 const hoveredId = ref(null)
 
 // 计算列数
@@ -312,46 +304,10 @@ watch(
   }
 )
 
-// 悬停效果
-function handleMouseEnter(itemId) {
-  if (isTouch) return // 触屏不触发 3D 倾斜
-  hoveredId.value = itemId
-  const el = containerRef.value?.querySelector(`[data-key="${itemId}"]`)
-  if (el) {
-    gsap.to(el, {
-      scale: effectiveHoverScale.value,
-      duration: 0.3,
-      ease: 'power2.out'
-    })
-  }
-}
-
-function handleMouseLeave(itemId) {
-  if (isTouch) return
-  hoveredId.value = null
-  const el = containerRef.value?.querySelector(`[data-key="${itemId}"]`)
-  if (el) {
-    gsap.to(el, {
-      scale: 1,
-      duration: 0.3,
-      ease: 'power2.out'
-    })
-  }
-}
-
-function handleMouseMove(e, itemId) {
-  if (isTouch) return // 触屏不读坐标
-  const el = containerRef.value?.querySelector(`[data-key="${itemId}"]`)
-  if (el) {
-    const rect = el.getBoundingClientRect()
-    tiltData.value = {
-      ...tiltData.value,
-      [itemId]: {
-        x: (e.clientX - rect.left) / rect.width - 0.5,
-        y: (e.clientY - rect.top) / rect.height - 0.5
-      }
-    }
-  }
+// 悬停效果：卡片自身的拾起与 3D 检视由 WaterfallCard 处理，
+// 这里只负责把悬停卡片所在的网格项抬升层级，避免放大/投影被相邻卡片遮挡
+function handleHoverChange(itemId, hovered) {
+  hoveredId.value = hovered ? itemId : null
 }
 
 function handleCardClick(index) {
@@ -377,17 +333,13 @@ function handleCardClick(index) {
         :style="{
           position: 'absolute',
           width: item.width + 'px',
-          height: item.height + 'px'
+          height: item.height + 'px',
+          zIndex: hoveredId === item.id ? 2 : null
         }"
       >
         <WaterfallCard
           :item="item"
-          :is-hovered="hoveredId === item.id"
-          :tilt-x="((tiltData[item.id]?.y ?? 0) * 18) + 'deg'"
-          :tilt-y="(-((tiltData[item.id]?.x ?? 0) * 18)) + 'deg'"
-          @mouse-move="(e) => handleMouseMove(e, item.id)"
-          @mouse-enter="() => handleMouseEnter(item.id)"
-          @mouse-leave="() => handleMouseLeave(item.id)"
+          @hover-change="(hovered) => handleHoverChange(item.id, hovered)"
           @click="handleCardClick(idx)"
         />
       </div>
