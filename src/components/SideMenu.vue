@@ -13,6 +13,9 @@ const props = defineProps({
 
 const emit = defineEmits(['select-category', 'close-drawer'])
 
+/** 留言墙入口开关：暂时隐藏，桌面端与移动端共用此菜单，置为 true 即可恢复 */
+const SHOW_GUESTBOOK = false
+
 const isMobile = ref(false)
 
 if (typeof window !== 'undefined') {
@@ -214,7 +217,7 @@ onMounted(() => {
             @select="emit('select-category', 'contact')"
           />
         </li>
-        <li class="menu-item-wrapper" @mouseenter="onMenuHover">
+        <li v-if="SHOW_GUESTBOOK" class="menu-item-wrapper" @mouseenter="onMenuHover">
           <MenuItem
             labelEN="Guestbook"
             labelCN="留言墙"
