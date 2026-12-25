@@ -806,21 +806,34 @@ button[aria-expanded="false"] .guestbook__leave-btn-icon::after {
     top: 48px;
     /* 小屏缩短渐隐高度，避免占用过多首屏空间 */
     --top-fade: var(--space-7);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
+    /* 移动端保持横向布局：标题 + 计数 + 操作 */
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
   }
 
   .guestbook__title-wrap {
-    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
     gap: var(--space-2);
-    align-items: flex-start;
+  }
+
+  .guestbook__title-en {
+    /* 小屏横向空间有限，隐藏英文副标题，避免挤压操作按钮 */
+    display: none;
   }
 
   .guestbook__count {
-    padding-left: 0;
-    border-left: 0;
+    /* 保留分隔竖线，与标题同行显示 */
+    padding-left: var(--space-2);
+    border-left: 1px solid rgba(17, 17, 17, 0.08);
     margin-left: 0;
+    white-space: nowrap;
   }
 
   .guestbook__form {
@@ -830,10 +843,11 @@ button[aria-expanded="false"] .guestbook__leave-btn-icon::after {
   }
 
   .guestbook__leave-btn {
-    align-self: stretch;
+    flex-shrink: 0;
     justify-content: center;
-    padding: 14px 20px;
-    font-size: 13px;
+    padding: 10px 16px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 }
 
