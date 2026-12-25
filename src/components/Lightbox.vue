@@ -438,38 +438,43 @@ defineExpose({ openByIndex })
         <div class="lb__bg-veil" />
       </div>
 
-      <div v-if="collection" class="lb__collection">{{ collection }}</div>
+      <!-- 顶部栏：collection 与右上角操作按钮同一行居中对齐 -->
+      <div class="lb__top">
+        <div v-if="collection" class="lb__collection">{{ collection }}</div>
 
-      <button class="lb__btn lb__btn--close" type="button" aria-label="关闭" @click="onClose">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path
-            d="M5 5l14 14M19 5L5 19"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="square"
-          />
-        </svg>
-      </button>
+        <div class="lb__top-actions">
+          <button
+            class="lb__btn lb__btn--download"
+            type="button"
+            aria-label="下载原图"
+            :aria-busy="isDownloading"
+            :disabled="isDownloading"
+            @click="onDownload"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                d="M12 4v10m-4-4l4 4 4-4M5 19h14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="square"
+              />
+            </svg>
+          </button>
 
-      <button
-        class="lb__btn lb__btn--download"
-        type="button"
-        aria-label="下载原图"
-        :aria-busy="isDownloading"
-        :disabled="isDownloading"
-        @click="onDownload"
-      >
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path
-            d="M12 4v10m-4-4l4 4 4-4M5 19h14"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="square"
-          />
-        </svg>
-      </button>
+          <button class="lb__btn lb__btn--close" type="button" aria-label="关闭" @click="onClose">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                d="M5 5l14 14M19 5L5 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="square"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
 
       <div v-if="hasMany" class="lb__counter">{{ counter }}</div>
 
@@ -641,14 +646,32 @@ defineExpose({ openByIndex })
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.lb__btn--close {
+/* —— 顶部栏：collection 与下载/关闭按钮同一行居中对齐 —— */
+.lb__top {
+  position: absolute;
   top: 16px;
+  left: 16px;
   right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* 容器本身不拦截点击，仅内部按钮可交互 */
+  pointer-events: none;
 }
 
-.lb__btn--download {
-  top: 16px;
-  right: 64px;
+.lb__top-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* collection 不存在时按钮依然贴右 */
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+/* 顶部按钮由 flex 排版，取消绝对定位 */
+.lb__top .lb__btn {
+  position: static;
 }
 
 .lb__btn:disabled {
@@ -794,16 +817,13 @@ defineExpose({ openByIndex })
 
 /* 作品集信息：左上角，中英文统一使用思源黑体 */
 .lb__collection {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
+  /* flex 子项：与右侧操作按钮垂直居中对齐，过长时省略 */
+  flex: 0 1 auto;
+  min-width: 0;
   font-family: var(--font-hans);
   font-size: 15px;
   letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.7);
-  /* 预留右上角关闭/下载按钮的空间，过长时省略 */
-  max-width: calc(100% - 140px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -929,19 +949,13 @@ defineExpose({ openByIndex })
     font-size: 13px;
   }
 
-  .lb__btn--close {
+  .lb__top {
     top: 14px;
+    left: 14px;
     right: 14px;
   }
 
-  .lb__btn--download {
-    top: 14px;
-    right: 60px;
-  }
-
   .lb__collection {
-    top: 14px;
-    left: 14px;
     font-size: 13px;
   }
 }
