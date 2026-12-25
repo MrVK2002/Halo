@@ -1,17 +1,13 @@
-# 🎉 Halo 个人摄影作品集网站
+# 🎉 Halo - 个人摄影作品集网站
 
-🔥 **首先最重要的事情放第一**
+🔥 **写在最前面**
 
-1. 开源不易，麻烦占用 `10` 秒钟的时间帮忙点个免费的 `Star`，在此万分感谢！
+1. 开源不易，如果觉得这个项目还不错，欢迎点个免费的 `Star` 支持一下，在此万分感谢！
 2. 如果这个项目对你有所启发，欢迎 `Fork`、提 `Issue` 或分享给同样喜欢摄影与前端的朋友 😁
+3. 项目目前仍在持续开发中，功能和细节还在不断完善，如果你有好的建议，或发现了不足之处，欢迎随时提出 ！❤️
 
 
-
-**下面开始进入主题↓↓↓**
-
-
-
-🌈 **项目介绍：** Halo 是一个极简、优雅、富有设计感的个人摄影作品集网站，使用 **Vue 3 + Vite** 构建。站点以「左侧菜单 + 右侧作品区」的编辑式排版呈现，包含 6 个相互独立的作品集、灯箱预览、About、Contact 与 Guestbook 页面，并完整适配桌面与移动端。
+🌈 **项目介绍：** Halo 是一个极简、优雅、富有设计感的个人摄影作品集网站，使用 **Vue 3 + Vite** 构建。站点以「左侧菜单 + 右侧作品区」的编辑式排版呈现，包含 6 个相互独立的作品集、灯箱预览、关于我、联系页面，并完整适配桌面与移动端。
 
 
 
@@ -28,9 +24,9 @@
 站点不使用 UI 框架与路由库，所有交互、动效与响应式布局均基于原生能力实现，追求更轻的体积与更细腻的观感。
 
 
-❤️ **项目初衷：**
+❤️ **一些想法**
 
-一直希望有一个真正属于自己的线上空间，可以安静、优雅地展示自己的摄影作品，而不是把照片塞进千篇一律的模板里。于是从设计、排版到动效、性能优化，一点一点打磨出了这个项目。
+一直希望有一个真正属于自己的线上空间，可以安静、优雅地展示自己的摄影作品。于是从设计、排版到动效、性能优化，一点一点打磨出了这个项目。
 
 
 
@@ -38,19 +34,19 @@
 
 **桌面端：**
 
-![桌面端预览 01](./docs/preview-desktop-01.jpg)
+![桌面端预览 01](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-desktop-01.jpg)
 
-![桌面端预览 02](./docs/preview-desktop-02.jpg)
+![桌面端预览 02](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-desktop-02.jpg)
 
-![桌面端预览 03](./docs/preview-desktop-03.jpg)
+![桌面端预览 03](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-desktop-03.jpg)
 
 **移动端：**
 
-![移动端预览 01](./docs/preview-mobile-01.jpg)
+![移动端预览 01](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-01.jpg)
 
-![移动端预览 02](./docs/preview-mobile-02.jpg)
+![移动端预览 02](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-02.jpg)
 
-![移动端预览 03](./docs/preview-mobile-03.jpg)
+![移动端预览 03](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-03.jpg)
 
 
 ---
