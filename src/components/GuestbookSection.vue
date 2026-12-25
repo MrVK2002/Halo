@@ -1,5 +1,6 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, nextTick } from 'vue'
+import { scrollToY } from '@/composables/useSmoothScroll.js'
 
 /**
  * Guestbook 留言簿视图
@@ -131,8 +132,38 @@ const formOpen = ref(false)
 const draft = reactive({ name: '', body: '' })
 const errors = reactive({ name: '', body: '' })
 
-function openForm() {
+/** 顶部吸顶栏，用于计算表单可见区域的滚动偏移 */
+const topRef = ref(null)
+/** 留言表单，展开后需要滚动到吸顶栏下方 */
+const formRef = ref(null)
+
+async function openForm() {
   formOpen.value = true
+  // 等表单渲染/展开后再计算位置，确保 rect 准确
+  await nextTick()
+  scrollFormIntoView()
+}
+
+/**
+ * 将表单滚动到吸顶栏下方可见区域
+ * - 移动端顶部有固定 48px 导航条 + 留言簿吸顶栏，表单在文档流上方，
+ *   展开后会被吸顶栏遮挡或完全位于视口上方
+ * - 仅在表单顶部被遮挡时滚动，避免无需滚动时改变用户位置
+ */
+function scrollFormIntoView() {
+  const topEl = topRef.value
+  const formEl = formRef.value
+  if (!topEl || !formEl) return
+
+  // 吸顶栏底部 + 底部渐隐留白，确保表单不被遮挡
+  const fadeHeight = parseFloat(getComputedStyle(topEl).marginBottom) || 0
+  const safeBottom = topEl.getBoundingClientRect().bottom + fadeHeight + 8
+  const formTop = formEl.getBoundingClientRect().top
+  if (formTop >= safeBottom) return
+
+  const target = Math.max(window.scrollY + formTop - safeBottom, 0)
+  // 走 Lenis 程序化滚动，避免滚动惯性期间原生 smooth 被覆盖或忽略
+  scrollToY(target)
 }
 
 function toggleForm() {
@@ -149,6 +180,49 @@ function closeForm() {
   errors.body = ''
   draft.name = ''
   draft.body = ''
+}
+
+/**
+ * 表单展开/收起过渡钩子
+ * - 用元素真实 scrollHeight 驱动 height 过渡，避免 max-height 固定值造成的空档与跳变
+ * - 结束后清空内联高度，交还 height: auto，内容变化时不会被截断
+ */
+
+/** 展开动画的补偿内边距：enter-from 会把 padding 归零，量高度时需要补回 */
+let formEnterPadding = 0
+
+function onFormBeforeEnter(el) {
+  // 此时 padding 仍是基础样式（display:none 时也能取到计算值）
+  const style = getComputedStyle(el)
+  formEnterPadding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+  el.style.height = '0px'
+}
+
+function onFormEnter(el) {
+  // 起始帧 padding 可能仍为 0，补上尚未恢复的差值才是完整高度
+  const style = getComputedStyle(el)
+  const currentPadding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+  const extraPadding = Math.max(formEnterPadding - currentPadding, 0)
+  el.style.height = `${el.scrollHeight + extraPadding}px`
+}
+
+function onFormAfterEnter(el) {
+  el.style.height = ''
+}
+
+function onFormBeforeLeave(el) {
+  // 锁定当前真实高度作为收起起点
+  el.style.height = `${el.scrollHeight}px`
+}
+
+function onFormLeave(el) {
+  // 强制读取一次布局，确保过渡从当前高度开始
+  void el.offsetHeight
+  el.style.height = '0px'
+}
+
+function onFormAfterLeave(el) {
+  el.style.height = ''
 }
 
 function validate() {
@@ -196,7 +270,7 @@ onMounted(() => {
 <template>
   <section class="guestbook" aria-label="留言簿" :class="{ 'is-mounted': mounted }">
     <!-- 顶部栏:标题 + 计数 + 操作 -->
-    <header class="guestbook__top">
+    <header ref="topRef" class="guestbook__top">
       <div class="guestbook__title-wrap">
         <h1 class="guestbook__title">留言簿</h1>
         <span class="guestbook__title-en">Guestbook</span>
@@ -217,11 +291,20 @@ onMounted(() => {
       </div>
     </header>
 
-    <!-- 内联表单 -->
-    <Transition name="guestbook-form">
+    <!-- 内联表单：高度由真实内容高度驱动，展开/收起更顺滑 -->
+    <Transition
+      name="guestbook-form"
+      @before-enter="onFormBeforeEnter"
+      @enter="onFormEnter"
+      @after-enter="onFormAfterEnter"
+      @before-leave="onFormBeforeLeave"
+      @leave="onFormLeave"
+      @after-leave="onFormAfterLeave"
+    >
       <form
         v-show="formOpen"
         id="guestbook-form"
+        ref="formRef"
         class="guestbook__form"
         novalidate
         @submit.prevent="submitNote"
@@ -301,6 +384,8 @@ onMounted(() => {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* 表单在视口上方展开时，禁用浏览器滚动锚定，避免与程序化滚动互相拉扯 */
+  overflow-anchor: none;
   width: 100%;
   min-height: calc(100vh - var(--space-5) * 2);
   min-height: calc(100dvh - var(--space-5) * 2);
@@ -500,7 +585,7 @@ button[aria-expanded="false"] .guestbook__leave-btn-icon::after {
 ==================================================================== */
 .guestbook-form-enter-active {
   transition:
-    max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.35s ease-out,
     transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     margin-bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -509,17 +594,18 @@ button[aria-expanded="false"] .guestbook__leave-btn-icon::after {
 
 .guestbook-form-leave-active {
   transition:
-    max-height 0.35s cubic-bezier(0.55, 0, 0.65, 0.15),
-    opacity 0.25s ease-in,
-    transform 0.35s cubic-bezier(0.55, 0, 0.65, 0.15),
-    margin-bottom 0.35s cubic-bezier(0.55, 0, 0.65, 0.15),
-    padding 0.35s cubic-bezier(0.55, 0, 0.65, 0.15);
+    height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* 收起过程中不响应内部交互 */
+  pointer-events: none;
 }
 
 .guestbook-form-enter-from {
   opacity: 0;
   transform: translateY(-16px) scale(0.96);
-  max-height: 0;
   padding-top: 0;
   padding-bottom: 0;
   margin-bottom: 0;
@@ -528,19 +614,16 @@ button[aria-expanded="false"] .guestbook__leave-btn-icon::after {
 .guestbook-form-enter-to {
   opacity: 1;
   transform: translateY(0) scale(1);
-  max-height: 600px;
 }
 
 .guestbook-form-leave-from {
   opacity: 1;
   transform: translateY(0) scale(1);
-  max-height: 600px;
 }
 
 .guestbook-form-leave-to {
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
-  max-height: 0;
   padding-top: 0;
   padding-bottom: 0;
   margin-bottom: 0;
