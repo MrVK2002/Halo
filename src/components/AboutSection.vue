@@ -215,11 +215,11 @@ onUnmounted(() => {
 /* Polaroid 相纸容器 */
 .photo-card {
   position: relative;
-  width: 78%;
+  width: 64%;
   aspect-ratio: 2 / 3; /* 相纸宽高比 4:5，含下方留白 */
   background: #ffffff;
   border-radius: 2px;
-  padding: 18px 18px 72px; /* 三边略宽，下方加宽作为相纸留白 */
+  padding: 30px 30px 90px; /* 三边略宽，下方加宽作为相纸留白；四周留出白色相纸边 */
   box-sizing: border-box;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
@@ -374,6 +374,7 @@ onUnmounted(() => {
   .photo-card {
     width: min(82%, 360px);
     margin: 0 auto;
+    padding: 18px 18px 72px; /* 移动端保持原有边距，仅桌面端缩小照片 */
   }
 
   .about-page__content {
@@ -397,6 +398,21 @@ onUnmounted(() => {
   }
   .about-page__name {
     font-size: clamp(32px, 11vw, 44px);
+  }
+}
+
+/* 大屏桌面（24 寸及以上，视口宽度 ≥ 1920px）：右侧文字整体放大一档 */
+@media (min-width: 1920px) {
+  .about-page__name {
+    font-size: 60px;
+  }
+
+  .about-page__title {
+    font-size: 11px;
+  }
+
+  .about-page__bio {
+    font-size: 18px;
   }
 }
 </style>
