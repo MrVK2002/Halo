@@ -248,7 +248,7 @@ onMounted(() => {
   /* 填满网格列（列宽由 --side-width 控制），避免百分比二次计算导致留白 */
   width: 100%;
   min-width: 296px;
-  max-width: 480px;
+  max-width: 340px;
   height: 100vh;
   height: 100dvh;
   padding: var(--space-7) var(--space-6) var(--space-6);

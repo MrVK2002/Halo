@@ -32,7 +32,7 @@
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 32px;
+  --space-6: 20px;
   --space-7: 48px;
   --space-8: 64px;
 
@@ -45,7 +45,7 @@
 
   /* 布局 —— 侧栏宽度随视口自适应，极窄/超宽屏各自封顶 */
   --layout-min-width: 1200px;
-  --side-width: clamp(296px, 17.5vw, 480px);
+  --side-width: clamp(296px, 17.5vw, 340px);
   --main-width: minmax(0, 1fr);
   --gutter: 10px;
 
