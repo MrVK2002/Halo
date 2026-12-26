@@ -96,9 +96,18 @@ onMounted(() => {
         aria-label="打开导航"
         @click="openDrawer"
       >
-        <span class="hamburger__bar"></span>
-        <span class="hamburger__bar"></span>
-        <span class="hamburger__bar"></span>
+        <!-- SVG 绘制：三条线使用统一 stroke-width，避免 subpixel 导致粗细不一致 -->
+        <svg
+          class="hamburger__icon"
+          viewBox="0 0 20 20"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        >
+          <line x1="2" y1="4" x2="18" y2="4" />
+          <line x1="2" y1="10" x2="18" y2="10" />
+          <line x1="2" y1="16" x2="18" y2="16" />
+        </svg>
       </button>
 
       <!-- 移动端：作品集名称 / 品牌行 -->
@@ -254,23 +263,19 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.04);
 }
 
-.hamburger__bar {
+.hamburger__icon {
   display: block;
-  width: 18px;
-  height: 1.5px;
-  background: var(--c-ink);
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  width: 20px;
+  height: 20px;
+  color: var(--c-ink);
+  overflow: visible;
 }
 
-/* X 形闭合：用 50% 自适应任意按钮高度 */
-.drawer-is-open .hamburger__bar:nth-child(1) {
-  transform: translateY(calc(50% - 0.75px)) rotate(45deg);
-}
-.drawer-is-open .hamburger__bar:nth-child(2) {
-  opacity: 0;
-}
-.drawer-is-open .hamburger__bar:nth-child(3) {
-  transform: translateY(calc(-50% + 0.75px)) rotate(-45deg);
+.hamburger__icon line {
+  stroke: currentColor;
+  /* 三条线统一粗细，整数坐标避免 subpixel 渲染造成粗细差异 */
+  stroke-width: 1.5;
+  stroke-linecap: square;
 }
 
 /* —— 移动端右上作品集名 —— */
