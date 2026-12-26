@@ -6,14 +6,19 @@
 2. 如果这个项目对你有所启发，欢迎 `Fork`、提 `Issue` 或分享给同样喜欢摄影与前端的朋友 😁
 3. 项目目前仍在持续开发中，功能和细节还在不断完善，如果你有好的建议，或发现了不足之处，欢迎随时提出 ！❤️
 
+<br>
 
 🌈 **项目介绍：** Halo 是一个极简、优雅、富有设计感的个人摄影作品集网站项目，使用 **Vue 3 + Vite** 构建。站点以「左侧菜单 + 右侧作品区」的编辑式排版呈现，包含 6 个相互独立的作品集、灯箱预览、关于我、联系页面，并完整适配桌面与移动端。
 
+<br>
 
+🌿 **命名由来：** 「Halo」意为光晕，是光在镜头边缘的散射。以此命名，致敬摄影——用光作画的艺术。
+
+<br>
 
 🗂️ **项目预览：** http://120.24.238.162
 
-
+<br>
 
 🛠️ **技术架构：**
 
@@ -23,12 +28,13 @@
 
 站点不使用 UI 框架与路由库，所有交互、动效与响应式布局均基于原生能力实现，追求更轻的体积与更细腻的观感。
 
+<br>
 
 ❤️ **一些想法**
 
 一直希望有一个真正属于自己的线上空间，可以安静、优雅地展示自己的摄影作品。于是从设计、排版到动效、性能优化，一点一点打磨出了这个项目。
 
-
+<br>
 
 📸 **项目演示：**
 
@@ -40,17 +46,14 @@
 
 ![桌面端预览 03](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-desktop-03.jpg)
 
+<br>
+
 **移动端：**
 
-![移动端预览 01](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-01.jpg)
-
-![移动端预览 02](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-02.jpg)
-
-![移动端预览 03](https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-03.jpg)
+<img src="https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-01.jpg" alt="移动端预览 01" width="32%"><img src="https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-02.jpg" alt="移动端预览 01" width="32%"><img src="https://cdn.jsdelivr.net/gh/MrVK2002/Halo@master/docs/preview-mobile-03.jpg" alt="移动端预览 01" width="32%">
 
 
----
-
+<br>
 
 ## 🧩 技术栈
 
@@ -59,7 +62,7 @@
 - [Lenis](https://github.com/darkroomengineering/lenis)（平滑滚动）
 - 原生 CSS 变量 + Scoped CSS，无 UI 框架、无路由库
 
-
+<br>
 
 ## 🚀 快速开始
 
@@ -72,7 +75,7 @@ npm run preview   # 预览构建结果
 
 需要 **Node.js ≥ 18**（推荐 20 LTS）。若使用 nvm 管理多版本，先执行 `nvm use 20.18.0`，否则 `npm run images` 与 `npm run build` 会因 Node 版本过低失败。
 
-
+<br>
 
 ## 📁 目录结构
 
@@ -90,7 +93,7 @@ public/images/
 └── portfolio-optimized/  生成的 400 / 800 / 1600 三档 WebP
 ```
 
-
+<br>
 
 ## 🛠️ 内容维护
 
